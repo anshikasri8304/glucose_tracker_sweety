@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate, NavLink, Route, Routes } from 'react-router';
 import { loadSession, saveSession } from './api.js';
 import AuthPage from './pages/AuthPage.jsx';
+import ReadingsPage from './pages/ReadingsPage.jsx';
 
 export default function App() {
   const [session, setSession] = useState(loadSession);
@@ -26,6 +27,7 @@ export default function App() {
       <header>
         <strong className="brand">Sweety</strong>
         <nav>
+          <NavLink to="/" end>Readings</NavLink>
         </nav>
         <span className="user">{session.user.name}</span>
         <button type="button" className="secondary" onClick={() => updateSession(null)}>
@@ -34,6 +36,8 @@ export default function App() {
       </header>
       <main>
         <Routes>
+          <Route path="/" element={<ReadingsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </>
