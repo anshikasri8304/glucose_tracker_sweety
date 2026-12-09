@@ -11,6 +11,7 @@ function required(name) {
 }
 
 export const config = {
+  databaseUrl: required('DATABASE_URL'),
   port: Number(process.env.PORT) || 4000,
   timeZone: process.env.APP_TIMEZONE || 'Asia/Kolkata',
 };
