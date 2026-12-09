@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { HttpError } from './errors.js';
 import authRoutes from './routes/auth.js';
@@ -17,6 +19,12 @@ app.use('/api', () => {
   throw new HttpError(404, 'Not found.');
 });
 
+// In production the API also serves the built React app.
+const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
+if (existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get('/{*path}', (req, res) => res.sendFile('index.html', { root: clientDist }));
+}
 
 app.use((err, req, res, _next) => {
   if (err instanceof HttpError) {
