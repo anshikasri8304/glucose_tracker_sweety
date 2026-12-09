@@ -1,0 +1,24 @@
+import express from 'express';
+import { HttpError } from './errors.js';
+
+export const app = express();
+app.use(express.json({ limit: '10kb' }));
+
+app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+
+
+app.use('/api', () => {
+  throw new HttpError(404, 'Not found.');
+});
+
+
+app.use((err, req, res, _next) => {
+  if (err instanceof HttpError) {
+    return res.status(err.status).json({ error: err.message, fields: err.fields });
+  }
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'The request body is not valid JSON.' });
+  }
+  console.error(err);
+  res.status(500).json({ error: 'Something went wrong. Please try again.' });
+});
