@@ -3,6 +3,7 @@ import { Navigate, NavLink, Route, Routes } from 'react-router';
 import { loadSession, saveSession } from './api.js';
 import AuthPage from './pages/AuthPage.jsx';
 import ReadingsPage from './pages/ReadingsPage.jsx';
+import ReportsPage from './pages/ReportsPage.jsx';
 
 export default function App() {
   const [session, setSession] = useState(loadSession);
@@ -28,6 +29,7 @@ export default function App() {
         <strong className="brand">Sweety</strong>
         <nav>
           <NavLink to="/" end>Readings</NavLink>
+          <NavLink to="/reports">Reports</NavLink>
         </nav>
         <span className="user">{session.user.name}</span>
         <button type="button" className="secondary" onClick={() => updateSession(null)}>
@@ -37,6 +39,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<ReadingsPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
