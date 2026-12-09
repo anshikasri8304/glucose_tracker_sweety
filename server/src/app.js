@@ -2,6 +2,7 @@ import express from 'express';
 import { HttpError } from './errors.js';
 import authRoutes from './routes/auth.js';
 import readingRoutes from './routes/readings.js';
+import reportRoutes from './routes/reports.js';
 
 export const app = express();
 app.use(express.json({ limit: '10kb' }));
@@ -10,6 +11,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/readings', readingRoutes);
+app.use('/api/reports', reportRoutes);
 
 app.use('/api', () => {
   throw new HttpError(404, 'Not found.');
