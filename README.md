@@ -13,6 +13,8 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 
 Screenshots are in the [Screenshots](Screenshots) folder.
 
+**Live demo:** http://56.228.141.213:4000 (deployed on AWS EC2 with Docker Compose)
+
 ## Install
 Requires Node.js 22.22.2 or newer and PostgreSQL 14 or newer.
 
