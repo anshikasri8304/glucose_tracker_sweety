@@ -101,7 +101,11 @@ Open http://localhost:4000. Stop with `docker compose down`.
 - Use versioned database migrations.
 - Store each user's time zone.
 
-
+## Incident drill (simulated), 26 Dec 2026
+- What happened: I stopped the app container on purpose to test monitoring.
+- Detection: A health check script logged "Sweety is DOWN" at 13:28 UTC (run manually for the drill; cron runs it every 5 minutes).
+- Fix: Restarted it with `docker compose start app` and confirmed HTTP 200.
+- Next improvement: Add email alerts and test restoring a database backup.
  
 
 
